@@ -4,7 +4,8 @@ Changelog
 2.0.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Fix copying packages when the source and binary package names differ
+  (`GH #2 <https://github.com/mgedmin/ppa-copy-packages/issues/2>`_).
 
 
 2.0.0 (2026-04-30)
