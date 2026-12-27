@@ -226,12 +226,9 @@ class LaunchpadWrapper(object):
     # And then there are also superseded, deleted and obsolete packages.
     # Figuring out binary package status costs extra HTTP requests.
 
-    # We're dealing with arch: any packages only, so there's only one
-    # relevant binary package.  It should be trivial to extend this to
-    # arch: all.
-
-    # A package can be copied when it has a published binary package
-    # in the source series.
+    # A source package version can be copied when it has a published
+    # binary in the source series for each requested architecture.
+    # None of the binaries need to have the same name as the source.
 
     # A package should be copied when it can be copied, and it doesn't
     # exist in the target series.
@@ -265,8 +262,8 @@ class LaunchpadWrapper(object):
                                architectures):
         for archtag in architectures:
             binaries = self.get_published_binaries(series_name, archtag)
-            if not any(b.binary_package_name == name
-                       and b.binary_package_version == version
+            if not any(b.source_package_name == name
+                       and b.source_package_version == version
                        for b in binaries):
                 log.debug("%s %s has no published binary for %s %s",
                           name, version, series_name, archtag)

@@ -5,7 +5,7 @@ all:
 
 .PHONY: test
 test:
-	@echo "No tests yet :("
+	$(PYTHON) -m unittest discover -s tests
 
 
 include release.mk
