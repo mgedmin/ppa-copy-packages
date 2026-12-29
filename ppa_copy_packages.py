@@ -426,12 +426,16 @@ def _main():
         help="Very verbose logging, for debugging this script")
 
     group = parser.add_argument_group('PPA selection')
-    group.add_argument(
-        '-O', '--owner', required=True,
+    selection = group.add_mutually_exclusive_group(required=True)
+    selection.add_argument(
+        '-O', '--owner',
         help="owner of the PPA")
+    selection.add_argument(
+        '--ppa', metavar='OWNER[:NAME]',
+        help="owner and optional PPA name (default: ppa)")
     group.add_argument(
-        '-N', '--name', default='ppa',
-        help="name of the PPA (default: %(default)s)")
+        '-N', '--name',
+        help="name of the PPA with --owner (default: ppa)")
     group.add_argument(
         '-p', '--packages', metavar='NAME', nargs='+', required=True,
         help="names of packages to copy")
@@ -459,6 +463,17 @@ def _main():
         help="Launchpad instance (default: %(default)s)")
 
     args = parser.parse_args()
+    if args.ppa is not None:
+        if args.name is not None:
+            parser.error("--name cannot be used with --ppa")
+        owner, sep, name = args.ppa.partition(':')
+        if not owner or (sep and not name) or ':' in name:
+            parser.error("--ppa expects OWNER[:NAME]")
+        args.owner = owner
+        args.name = name or 'ppa'
+    elif args.name is None:
+        args.name = 'ppa'
+
     args.verbose -= args.quiet
 
     if args.browse:

@@ -22,6 +22,10 @@ pwsafe::
 
   ppa-copy-packages -O mg -s xenial -t bionic disco -p pwsafe
 
+Use ``--ppa team:daily`` as shorthand for ``--owner team --name daily``.
+With ``--ppa team``, the PPA name defaults to ``ppa``. Use either form of
+``--ppa`` on its own, without ``--owner`` or ``--name``.
+
 Authentication is taken care of by launchpadlib_, which opens a browser window
 on first run and asks you to log in and authorize its access token (which is
 stored in the system keyring for your convenience).
@@ -37,7 +41,8 @@ Synopsis
 
   $ ppa-copy-packages -h
   usage: ppa-copy-packages [-h] [--version] [-v] [-q] [-n] [-w] [-b]
-                           [--debug] -O OWNER [-N NAME] -p NAME [NAME ...]
+                           [--debug] (-O OWNER | --ppa OWNER[:NAME]) [-N NAME]
+                           -p NAME [NAME ...]
                            -s SERIES -t SERIES [SERIES ...]
                            [--architectures ARCH [ARCH ...]]
                            [--pocket POCKET] [--launchpad-instance INSTANCE]
@@ -58,7 +63,8 @@ Synopsis
   PPA selection:
     -O OWNER, --owner OWNER
                           owner of the PPA
-    -N NAME, --name NAME  name of the PPA (default: ppa)
+    --ppa OWNER[:NAME]    owner and optional PPA name (default: ppa)
+    -N NAME, --name NAME  name of the PPA with --owner (default: ppa)
     -p NAME [NAME ...], --packages NAME [NAME ...]
                           names of packages to copy
     -s SERIES, --source-series SERIES

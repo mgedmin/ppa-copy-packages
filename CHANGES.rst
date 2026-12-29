@@ -4,7 +4,7 @@ Changelog
 2.0.1 (unreleased)
 ------------------
 
-- Nothing changed yet.
+- Add ``--ppa OWNER[:NAME]`` as shorthand for ``--owner`` and ``--name``.
 
 
 2.0.0 (2026-04-30)
