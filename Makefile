@@ -5,7 +5,7 @@ all:
 
 .PHONY: test
 test:
-	@echo "No tests yet :("
+	python3 -m unittest
 
 
 include release.mk
